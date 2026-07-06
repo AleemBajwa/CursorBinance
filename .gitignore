@@ -1,0 +1,11 @@
+.env
+*.env
+__pycache__/
+*.pyc
+node_modules/
+.next/
+*.key
+*.pub
+bot/state/
+bot/logs/
+status.json

@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+state/
+logs/
+status.json
+bot.log
+trades.log
+*.db
+.venv/
+venv/

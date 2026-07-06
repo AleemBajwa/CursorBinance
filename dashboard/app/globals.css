@@ -1,0 +1,452 @@
+:root {
+  --bg: #050608;
+  --panel: #0c0e12;
+  --panel2: #12151c;
+  --border: #2a3140;
+  --text: #f2f5fa;
+  --muted: #7d8aa0;
+  --green: #00e676;
+  --green-dim: #1b5e3a;
+  --red: #ff5252;
+  --yellow: #ffd54f;
+  --yellow-dim: #5c4d12;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.dashboard {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 16px 40px;
+}
+
+/* ----- Header ----- */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.top-header h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.net-equity {
+  margin: 4px 0 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: 0.02em;
+}
+
+.header-right {
+  text-align: right;
+}
+
+.history-box {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--yellow);
+  margin-bottom: 8px;
+}
+
+.link-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.link-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+
+.link-dot.off {
+  background: var(--red);
+  box-shadow: 0 0 8px var(--red);
+}
+
+/* ----- Portfolio table ----- */
+.table-wrap {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  overflow-x: auto;
+  margin-bottom: 0;
+}
+
+table.portfolio {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1100px;
+}
+
+table.portfolio th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+table.portfolio tbody td {
+  padding: 2px 6px;
+  border-bottom: 1px solid #1a1f28;
+  vertical-align: middle;
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 1.2;
+  height: 46px;
+  box-sizing: border-box;
+}
+
+table.portfolio .token-cell {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+table.portfolio tr.cash-row td {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+table.portfolio tr.cash-row .token-cell {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.pnl-neg {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.pnl-pos {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pill.bearish {
+  background: rgba(255, 82, 82, 0.15);
+  color: var(--red);
+  border: 1px solid rgba(255, 82, 82, 0.35);
+}
+
+.pill.bullish {
+  background: rgba(0, 230, 118, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(0, 230, 118, 0.3);
+}
+
+.cash-label {
+  font-size: 12px;
+  line-height: 1.15;
+  color: var(--muted);
+}
+
+/* Sparkline */
+.spark {
+  width: 72px;
+  height: 28px;
+}
+
+/* Velocity gauge */
+.gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 56px;
+}
+
+.gauge {
+  width: 48px;
+  height: 26px;
+}
+
+.gauge-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* ----- Net portfolio footer (table tfoot) ----- */
+table.portfolio tfoot tr.net-portfolio-row td {
+  background: var(--panel2);
+  border-top: 2px solid var(--border);
+  border-bottom: none;
+  padding: 2px 6px;
+  height: 46px;
+  box-sizing: border-box;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+table.portfolio tfoot .net-portfolio-label {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+table.portfolio tfoot .net-portfolio-current {
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+table.portfolio tfoot .net-portfolio-note {
+  font-weight: 400;
+  font-size: 12px;
+}
+
+/* ----- Closed trades ----- */
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--yellow);
+  letter-spacing: 0.06em;
+  margin: 16px 0 8px;
+}
+
+.closed-trades-wrap {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+table.portfolio.closed-trades tbody td {
+  height: 40px;
+  font-size: 14px;
+}
+
+table.portfolio.closed-trades .closed-at {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.exit-reason {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.empty-closed {
+  color: var(--muted);
+  padding: 20px 12px !important;
+  font-size: 13px;
+  white-space: normal;
+}
+
+/* ----- Strategy bar ----- */
+.strategy-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr auto;
+  gap: 12px;
+  align-items: center;
+  background: #1a1d24;
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.strategy-item label {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.strategy-item .val {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.regime-bull {
+  color: var(--red);
+}
+
+.regime-bear {
+  color: var(--red);
+}
+
+.liq-val {
+  color: var(--yellow);
+}
+
+.liq-slots {
+  color: var(--green);
+}
+
+.heartbeat-wrap {
+  text-align: right;
+}
+
+.heartbeat-wrap label {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.heartbeat-time {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.scan-pill {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: var(--yellow-dim);
+  color: var(--yellow);
+  border: 1px solid #6d5a15;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ----- Candidate radar ----- */
+.radar-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--yellow);
+  letter-spacing: 0.06em;
+  margin: 0 0 10px;
+}
+
+.radar-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 1100px) {
+  .radar-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .strategy-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .radar-grid {
+    grid-template-columns: 1fr;
+  }
+  .net-equity {
+    font-size: 20px;
+  }
+}
+
+.radar-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 12px;
+  min-height: 120px;
+}
+
+.radar-card .token-name {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.radar-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.radar-row .k {
+  color: var(--muted);
+}
+
+.radar-row .v {
+  font-weight: 700;
+}
+
+.radar-row .v.green {
+  color: var(--green);
+}
+
+.radar-row .v.yellow {
+  color: var(--yellow);
+}
+
+.radar-row .v.red {
+  color: var(--red);
+}
+
+.radar-status {
+  margin-top: 10px;
+  padding: 4px 8px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: #0a0c10;
+}
+
+.error-banner {
+  background: rgba(255, 82, 82, 0.1);
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 4px;
+}
+
+.testnet-tag {
+  font-size: 10px;
+  color: var(--muted);
+  margin-left: 8px;
+}
